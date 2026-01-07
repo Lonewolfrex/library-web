@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Welcome to LibraryHub, {{ user.username }}!</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-center p-4 bg-primary text-white">
+                <h3>Rent Book</h3>
+                <a href="#" class="btn btn-light btn-lg" onclick="showTransactionForm('rent')">Start Renting</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4 bg-success text-white">
+                <h3>Sell Book</h3>
+                <a href="#" class="btn btn-light btn-lg" onclick="showTransactionForm('sell')">Sell Now</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4 bg-warning text-white">
+                <h3>Buy Book</h3>
+                <a href="#" class="btn btn-light btn-lg" onclick="showTransactionForm('buy')">Buy Book</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4 bg-info text-white">
+                <h3>Donate</h3>
+                <a href="#" class="btn btn-light btn-lg" onclick="showTransactionForm('donate')">Donate Books</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="transaction-form" class="mt-4" style="display:none;">
+        <h4 id="form-title">Select Transaction Type</h4>
+        <!-- Dynamic form content will be inserted here -->
+    </div>
+</div>
+
+<script>
+function showTransactionForm(type) {
+    const formTitle = document.getElementById('form-title');
+    const formDiv = document.getElementById('transaction-form');
+    formTitle.textContent = `New ${type.charAt(0).toUpperCase() + type.slice(1)} Transaction`;
+    formDiv.style.display = 'block';
+    // Add API call here to show specific form
+}
+</script>
+{% endblock %}
